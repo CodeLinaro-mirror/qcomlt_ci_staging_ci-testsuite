@@ -1,6 +1,6 @@
 #!/bin/sh
 
-source /usr/lib/testsuite/utils/helpers.sh
+source /usr/lib/ci-testsuite/utils/helpers.sh
 
 command -v bootrr > /dev/null 2>&1
 

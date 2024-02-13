@@ -1,20 +1,20 @@
 #!/bin/sh
 
-source /usr/lib/testsuite/utils/helpers.sh
+source /usr/lib/ci-testsuite/utils/helpers.sh
 
 exec >> /dev/kmsg
 
 # sleep for the default driver_deferred_probe_timeout delay
 sleep 10
 
-TESTS=`ls /usr/lib/testsuite/tests/`
+TESTS=`ls /usr/lib/ci-testsuite/tests/`
 
 if [ -n "$TESTS" ]; then
 	testsuite_report_start_case testsuite-loop
 	START_TIME=`date +"%s"`
 	for testscript in $TESTS; do
 		TESTNAME=`basename $testscript .sh`
-		/usr/lib/testsuite/tests/$testscript $TESTNAME
+		/usr/lib/ci-testsuite/tests/$testscript $TESTNAME
 		if [ $? -gt 0 ]; then
 			testsuite_report_test_failure $TESTNAME
 		fi

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-source /usr/lib/testsuite/utils/helpers.sh
+source /usr/lib/ci-testsuite/utils/helpers.sh
 
 # SMOKE test
 
