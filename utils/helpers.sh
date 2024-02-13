@@ -63,3 +63,28 @@ testsuite_report_end_case_failure() {
 	testsuite_report_end_case $1
 	testsuite_report_test_failure $1
 }
+
+# testsuite_check_skip <test-name>
+testsuite_check_skip() {
+	if [ -n "$ci_testsuite_skip" ]; then
+		for skip in $ci_testsuite_skip; do
+			if [ "$skip" == "$1" ]; then
+				return 1
+			fi
+		done
+	fi
+	return 0
+}
+
+# testsuite_check_allow <test-name>
+testsuite_check_allow() {
+	if [ -n "$ci_testsuite_allow" ]; then
+		for allow in $ci_testsuite_allow; do
+			if [ "$allow" == "$1" ]; then
+				return 0
+			fi
+		done
+	fi
+	return 1
+}
+
