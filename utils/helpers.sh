@@ -47,8 +47,10 @@ testsuite_report_end_case_status() {
 	testsuite_report_end_case $1
 	if [ $STATUS -gt 0 ]; then
 		testsuite_report_test_failure $1
+		return 1
 	else
 		testsuite_report_test_pass $1
+		return 0
 	fi
 }
 

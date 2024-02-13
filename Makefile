@@ -17,4 +17,5 @@ install:
 	install -m 0755 tests/0000-smoke.sh ${PREFIX}/lib/ci-testsuite/tests/
 	install -m 0755 tests/0001-bootrr.sh ${PREFIX}/lib/ci-testsuite/tests/
 	install -m 0755 tests/0002-mybw.sh ${PREFIX}/lib/ci-testsuite/tests/
+	install -m 0755 tests/0003-sysbench.sh ${PREFIX}/lib/ci-testsuite/tests/
 
