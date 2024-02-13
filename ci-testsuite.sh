@@ -29,9 +29,7 @@ if [ -n "$TESTS" ]; then
 		TESTNAME=`basename $testscript .sh`
 
 		# Check against the skip list
-		testsuite_check_skip $TESTNAME
-		if [ $?  -gt 0 ]; then
-			testsuite_report_test_skipped $TESTNAME
+		if testsuite_check_skip $TESTNAME; then
 			continue
 		fi
 

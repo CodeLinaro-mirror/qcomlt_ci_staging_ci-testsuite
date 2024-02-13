@@ -69,11 +69,12 @@ testsuite_check_skip() {
 	if [ -n "$ci_testsuite_skip" ]; then
 		for skip in $ci_testsuite_skip; do
 			if [ "$skip" == "$1" ]; then
-				return 1
+				testsuite_report_test_skipped $1
+				return 0
 			fi
 		done
 	fi
-	return 0
+	return 1
 }
 
 # testsuite_check_allow <test-name>
@@ -85,6 +86,7 @@ testsuite_check_allow() {
 			fi
 		done
 	fi
+	testsuite_report_test_skipped $1
 	return 1
 }
 
