@@ -1,0 +1,9 @@
+#!/bin/sh
+
+exec >> /dev/kmsg
+
+echo "Requesting Power Off"
+echo "~~~~~~~~~~~~~~~~~~~~"
+echo "~~~~~~~~~~~~~~~~~~~~"
+echo "~~~~~~~~~~~~~~~~~~~~"
+echo "~~~~~~~~~~~~~~~~~~~~"

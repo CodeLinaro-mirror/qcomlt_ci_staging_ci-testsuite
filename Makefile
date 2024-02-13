@@ -2,6 +2,9 @@ install:
 	install -d ${SYSTEMD_PREFIX}
 	install -m 0644 ci-testsuite.service ${SYSTEMD_PREFIX}/
 
+	install -d ${PREFIX}/lib/systemd/system-shutdown/
+	install -m 0755 ci-testsuite-shutdown ${PREFIX}/lib/systemd/system-shutdown/
+
 	install -d ${PREFIX}/bin
 	install -m 0755 ci-testsuite.sh ${PREFIX}/bin/
 

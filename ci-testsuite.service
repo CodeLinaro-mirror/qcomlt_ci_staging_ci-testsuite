@@ -4,6 +4,9 @@ After=multi-user.target
 
 [Service]
 ExecStart=/usr/bin/ci-testsuite.sh
+# Shut down system at end of testsuite
+SuccessAction=exit
+FailureAction=exit
 
 [Install]
 WantedBy=multi-user.target
