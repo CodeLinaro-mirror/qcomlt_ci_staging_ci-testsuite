@@ -6,9 +6,9 @@ for arg in `cat /proc/cmdline`; do
 	arg_name=`echo $arg | cut -d= -f1`
 	arg_val=`echo $arg | cut -d= -f2`
 	if [ "$arg_name" == "ci_testsuite_skip" ]; then
-		ci_testsuite_skip=`echo $arg_val | tr ',' ' '`
+		ci_testsuite_skip="$ci_testsuite_skip `echo $arg_val | tr ',' ' '`"
 	elif [ "$arg_name" == "ci_testsuite_allow" ]; then
-		ci_testsuite_allow=`echo $arg_val | tr ',' ' '`
+		ci_testsuite_allow="$ci_testsuite_allow `echo $arg_val | tr ',' ' '`"
 	fi
 done
 
