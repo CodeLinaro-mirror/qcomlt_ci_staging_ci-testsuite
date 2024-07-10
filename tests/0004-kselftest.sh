@@ -22,20 +22,22 @@ testsuite_report_start_case $1
 while read test; do
     testsuite_report_start_case "$1-$test"
 
-    /kselftest/run_kselftest.sh -s -t $test > /tmp/log 2>&1
+    pushd /kselftest/
+    ./run_kselftest.sh -s -t $test > /tmp/log 2>&1
+    popd
 
     cat /kselftest/output.log
 
     testsuite_report_end_case "$1-$test"
 
-    if grep -c "not ok" /tmp/log; then
+    if grep -c "not ok" /tmp/log > /dev/null; then
         if grep -c "exit=127" /tmp/log; then
             testsuite_report_test_skipped "$1-$test"
         else
             testsuite_report_test_failure "$1-$test"
         fi
     else
-        if grep -c "SKIP" /tmp/log; then
+        if grep -c "SKIP" /tmp/log > /dev/null; then
             testsuite_report_test_skipped "$1-$test"
         else
             testsuite_report_test_pass "$1-$test"
