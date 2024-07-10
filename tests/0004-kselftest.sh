@@ -30,14 +30,17 @@ while read test; do
 
     testsuite_report_end_case "$1-$test"
 
-    if grep -c "not ok" /tmp/log > /dev/null; then
-        if grep -c "exit=127" /tmp/log; then
+    grep -c "not ok" /tmp/log > /dev/null
+    if [ $? -lt 1 ]; then
+        grep -c "exit=127" /tmp/log  > /dev/null
+        if [ $? -lt 1 ]; then
             testsuite_report_test_skipped "$1-$test"
         else
             testsuite_report_test_failure "$1-$test"
         fi
     else
-        if grep -c "SKIP" /tmp/log > /dev/null; then
+        grep -c "SKIP" /tmp/log > /dev/null
+        if [ $? -lt 1 ]; then
             testsuite_report_test_skipped "$1-$test"
         else
             testsuite_report_test_pass "$1-$test"
