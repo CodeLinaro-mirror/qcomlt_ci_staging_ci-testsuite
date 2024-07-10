@@ -24,13 +24,14 @@ while read test; do
 
     /kselftest/run_kselftest.sh -s -t $test > /tmp/log 2>&1
 
+    cat /kselftest/output.log
+
     testsuite_report_end_case "$1-$test"
 
     if grep -c "not ok" /tmp/log; then
         if grep -c "exit=127" /tmp/log; then
             testsuite_report_test_skipped "$1-$test"
         else
-            cat /kselftest/output.log
             testsuite_report_test_failure "$1-$test"
         fi
     else
