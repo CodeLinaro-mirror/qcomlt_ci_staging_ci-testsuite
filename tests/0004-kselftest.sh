@@ -30,7 +30,7 @@ while read test; do
         if grep -c "exit=127" /tmp/log; then
             testsuite_report_test_skipped "$1-$test"
         else
-            cat /ksefttest/output.log
+            cat /kselftest/output.log
             testsuite_report_test_failure "$1-$test"
         fi
     else
