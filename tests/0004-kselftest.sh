@@ -22,9 +22,9 @@ testsuite_report_start_case $1
 while read test; do
     testsuite_report_start_case "$1-$test"
 
-    pushd /kselftest/
+    cd /kselftest/
     ./run_kselftest.sh -s -t $test > /tmp/log 2>&1
-    popd
+    cd -
 
     cat /kselftest/output.log
 
