@@ -17,14 +17,15 @@ if ! testsuite_check_allow $1; then
 	exit 0
 fi
 
+# Fix ld.so path
+[ -e /lib/ld-linux-aarch64.so.1 ] || ln -s /usr/lib/ld-linux-aarch64.so.1 /lib/
+
 testsuite_report_start_case $1
 
 while read test; do
     testsuite_report_start_case "$1-$test"
 
-    cd /kselftest/
-    ./run_kselftest.sh -s -t $test > /tmp/log 2>&1
-    cd -
+    (cd /kselftest/; ./run_kselftest.sh -s -t $test > /tmp/log 2>&1)
 
     cat /kselftest/output.log
 
