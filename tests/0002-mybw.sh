@@ -38,7 +38,7 @@ while [ -e /sys/bus/cpu/devices/cpu$cpu ]; do
 			testsuite_report_test_data "$1-cpu${cpu}-${width}" ${metric} "MB/s"
 		done < /tmp/out.log
 	fi
-	last=`cat /sys/bus/cpu/devices/cpu$cpu/cpufreq/affected_cpus | tr " " "\n" | sort | tail -n1`
+	last=`cat /sys/bus/cpu/devices/cpu$cpu/cpufreq/affected_cpus | tr " " "\n" | sort -h | tail -n1`
 	cpu=`expr $last + 1`
 done
 
